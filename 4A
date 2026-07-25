@@ -1,0 +1,150 @@
+App.jsx
+import Header from "./components/Header";
+import Student from "./components/Student";
+import Attendance from "./components/Attendance";
+import Result from "./components/Result";
+import Footer from "./components/Footer";
+import "./App.css";
+function App() {
+return (
+<div className="container">
+<Header />
+<hr />
+<Student />
+<hr />
+<Attendance />
+<hr />
+<Result />
+<hr />
+
+<Footer />
+</div>
+);
+}
+export default App;
+Header.jsx
+function Header() {
+return (
+<div className="section">
+<h1>🎓 M. V. L. U. College Placement Dashboard</h1>
+</div>
+);
+}
+
+export default Header;
+Student.jsx
+function Student() {
+return (
+<div className="section">
+<h2>Student Profile</h2>
+
+<p><b>Name :</b> Roshni</p>
+<p><b>Branch :</b> Information Technology</p>
+<p><b>CGPA :</b> 8.65</p>
+<p><b>Attendance :</b> 88%</p>
+</div>
+);
+}
+export default Student;
+
+Attendance.jsx
+function Attendance() {
+const minCGPA = 7;
+const minAttendance = 75;
+
+return (
+<div className="section">
+<h2>Placement Eligibility</h2>
+<p>Minimum CGPA Required : {minCGPA}</p>
+<p>Minimum Attendance : {minAttendance}%</p>
+<p>Status : Eligible</p>
+</div>
+);
+}
+export default Attendance;
+Result.jsx
+function Result() {
+
+const totalStudents = 180;
+const placedStudents = 142;
+const remainingStudents = totalStudents - placedStudents;
+const percentage = ((placedStudents / totalStudents) * 100).toFixed(2);
+return (
+<div className="section">
+
+<h2>Placement Statistics</h2>
+<p>Total Students : {totalStudents}</p>
+
+<p>Placed Students : {placedStudents}</p>
+<p>Remaining Students : {remainingStudents}</p>
+<p>Placement Percentage : {percentage}%</p>
+<br />
+<h2>Company Offer</h2>
+<p>Company : Infosys</p>
+<p>Basic Salary : ₹550000</p>
+<p>HRA : ₹50000</p>
+<p>Bonus : ₹25000</p>
+<p>Total Package : ₹625000</p>
+<br />
+<h2>Skill Progress</h2>
+<p>Total Skills : 12</p>
+<p>Completed Skills : 9</p>
+<p>Pending Skills : 3</p>
+<p>Progress : 75.00%</p>
+</div>
+);
+}
+export default Result;
+Footer.jsx
+function Footer() {
+return (
+<div className="section">
+<hr />
+
+<p><b>© 2026 M. V. L. U. Placement Cell</b></p>
+</div>
+);
+}
+export default Footer;
+
+App.css
+body{
+margin:0;
+padding:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#ffffff;
+}
+.container{
+width:700px;
+margin:20px auto;
+text-align:center;
+border:1px solid #dcdcdc;
+padding:15px;
+background:white;
+}
+
+h1{
+color:#1e40af;
+font-size:36px;
+margin-bottom:10px;
+}
+
+h2{
+color:green;
+font-size:24px;
+margin-bottom:10px;
+}
+
+.section{
+padding:15px;
+}
+
+p{
+color:#555;
+font-size:18px;
+margin:6px;
+}
+
+hr{
+border:1px solid #d8d8d8;
+}
